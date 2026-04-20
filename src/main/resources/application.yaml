@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: Docker Compose Postgres
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/student_db?options=-c%20timezone=Asia/Kolkata
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  # Move jpa and SQL to be parallel with datasource
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+  sql:
+    init:
+      mode: always
