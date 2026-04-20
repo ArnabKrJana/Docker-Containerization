@@ -5,10 +5,11 @@ services:
     ports:
       - "8080:8080"
     environment:
-      # This overrides the 'localhost' in your application.yaml
       - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/student_db?options=-c%20timezone=Asia/Kolkata
     depends_on:
-      - db
+      db:
+        condition: service_healthy #App now waits until the DB is marked "healthy"
+
   db:
     image: postgres:latest
     container_name: my-postgres
@@ -19,3 +20,14 @@ services:
       - TZ=Asia/Kolkata
     ports:
       - "5432:5432"
+    volumes:
+      # Format: [NamedVolume]:[InternalPath]
+      - postgres-student-vol:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d student_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-student-vol:

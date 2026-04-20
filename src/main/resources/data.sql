@@ -54,4 +54,6 @@ INSERT INTO student_tbl (name, email) VALUES
 ('Student 47', 'student47@gmail.com'),
 ('Student 48', 'student48@gmail.com'),
 ('Student 49', 'student49@gmail.com'),
-('Student 50', 'student50@gmail.com');
+('Student 50', 'student50@gmail.com')
+ON CONFLICT (email) DO NOTHING
+;
